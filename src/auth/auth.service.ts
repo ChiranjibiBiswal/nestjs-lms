@@ -1,15 +1,19 @@
 import { Injectable } from '@nestjs/common';
 import { UserService } from '../user/user.service.js';
 import { RegisterDto } from '../dto/registerUser.dto.js';
+import bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
     
     constructor(private readonly userService: UserService) {}
 
-    registerUser(registerUserDto: RegisterDto) {
+    async registerUser(registerUserDto: RegisterDto) {
         console.log("Register User Details:", registerUserDto);
-        // return { message: "User registered successfully" }
-        return this.userService.createUser()
+
+        const saltRounds = 10;
+        const hash = await bcrypt.hash(registerUserDto.password, saltRounds);
+
+        return this.userService.createUser({ ...registerUserDto, password: hash })
     }
 }
