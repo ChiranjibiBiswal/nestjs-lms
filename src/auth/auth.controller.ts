@@ -8,8 +8,10 @@ export class AuthController {
     constructor(private readonly authService: AuthService) {}
     
     @Post('register')
-    register(@Body() registerUserDto: RegisterDto) {
+    async register(@Body() registerUserDto: RegisterDto) {
 
-        return this.authService.registerUser(registerUserDto)
+        const createdUser = await this.authService.registerUser(registerUserDto);
+
+        return createdUser;
     }
 }

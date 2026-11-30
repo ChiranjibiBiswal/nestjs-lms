@@ -9,11 +9,13 @@ export class AuthService {
     constructor(private readonly userService: UserService) {}
 
     async registerUser(registerUserDto: RegisterDto) {
-        console.log("Register User Details:", registerUserDto);
+        console.log("Register User Details:", JSON.stringify(registerUserDto));
 
         const saltRounds = 10;
         const hash = await bcrypt.hash(registerUserDto.password, saltRounds);
 
-        return this.userService.createUser({ ...registerUserDto, password: hash })
+        const user = await this.userService.createUser({ ...registerUserDto, password: hash });
+
+        return user;
     }
 }
