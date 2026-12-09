@@ -32,4 +32,8 @@ export class UserService {
         
 
     }
+
+    async getUserById(userId: string) {
+        return await this.userModel.findById(userId).exec();
+    }
 }
