@@ -22,7 +22,6 @@ export class AuthService {
 
         const payload = { sub: user._id };
         const token = await this.jwtService.signAsync(payload);
-        console.log("Generated JWT Token:", token);
 
         return { accessToken: token };
     }
