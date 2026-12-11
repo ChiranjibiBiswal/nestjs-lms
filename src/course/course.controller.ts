@@ -1,13 +1,19 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { CourseService } from './course.service.js';
 import { CreateCourseDto } from './dto/create-course.dto.js';
 import { UpdateCourseDto } from './dto/update-course.dto.js';
+import { AuthGuard } from '../auth/auth.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { Role } from '../auth/user.role.js';
+import { RolesGuard } from '../auth/roles.guard.js';
 
 @Controller('courses')
 export class CourseController {
   constructor(private readonly courseService: CourseService) { }
 
   @Post('create')
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(Role.Admin)
   async create(@Body() createCourseDto: CreateCourseDto) {
     const course = await this.courseService.create(createCourseDto);
 
@@ -20,8 +26,8 @@ export class CourseController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.courseService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    return await this.courseService.findOne(id);
   }
 
   @Patch(':id')

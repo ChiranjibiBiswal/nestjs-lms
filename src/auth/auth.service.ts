@@ -6,11 +6,11 @@ import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
-    
+
     constructor(
         private readonly userService: UserService,
         private readonly jwtService: JwtService
-    ) {}
+    ) { }
 
     async registerUser(registerUserDto: RegisterDto) {
         console.log("Register User Details:", JSON.stringify(registerUserDto));
@@ -20,7 +20,8 @@ export class AuthService {
 
         const user = await this.userService.createUser({ ...registerUserDto, password: hash });
 
-        const payload = { sub: user._id };
+        // role admin only for testing
+        const payload = { sub: user._id, role: "admin" };
         const token = await this.jwtService.signAsync(payload);
 
         return { accessToken: token };
